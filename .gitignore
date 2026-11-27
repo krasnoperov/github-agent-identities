@@ -1,0 +1,8 @@
+local/
+*.pem
+*.key
+*.cred
+*.asc
+hosts.yml
+__pycache__/
+.DS_Store

@@ -1,0 +1,15 @@
+{
+  "appId": "123456",
+  "installationId": "234567",
+  "appSlug": "example-code-writer",
+  "ghConfigDir": "/home/agent/.local/state/github-agents/writer/gh",
+  "ghBin": "/usr/bin/gh",
+  "signing": {
+    "gpgHome": "/home/agent/.gnupg-writer",
+    "gpgBin": "/usr/bin/gpg",
+    "signingKey": "1111111111111111111111111111111111111111",
+    "keygrip": "2222222222222222222222222222222222222222",
+    "committerName": "Code Writer Signer",
+    "committerEmail": "code-writer@example.com"
+  }
+}

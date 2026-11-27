@@ -1,0 +1,27 @@
+[Unit]
+Description=Maintain GPG signing cache for %i
+After=local-fs.target
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=agent
+Group=agent
+EnvironmentFile=/etc/github-agents/runtime.env
+Environment=GPG_PRESET_BIN=/usr/lib/gnupg/gpg-preset-passphrase
+LoadCredentialEncrypted=gpg-passphrase:/etc/credstore.encrypted/github-agent-signing-%i.cred
+ExecStart=/usr/bin/python3 /opt/github-agent-identities/bin/keep-signing-ready.py /etc/github-agents/%i.json
+Restart=on-failure
+RestartSec=3s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/agent/.gnupg-%i
+# Set XDG_RUNTIME_DIR and add its socket directory to ReadWritePaths if the host
+# runs the GPG agent through a systemd user service rather than its GPG home.
+
+[Install]
+WantedBy=multi-user.target

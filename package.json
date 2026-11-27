@@ -1,0 +1,9 @@
+{
+  "name": "github-agent-identities",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub App credentials and optional GPG signing for independent coding and review agents",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

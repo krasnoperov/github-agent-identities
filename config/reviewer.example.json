@@ -1,0 +1,8 @@
+{
+  "appId": "345678",
+  "installationId": "456789",
+  "appSlug": "example-code-reviewer",
+  "ghConfigDir": "/home/agent/.local/state/github-agents/reviewer/gh",
+  "ghBin": "/usr/bin/gh",
+  "signing": null
+}

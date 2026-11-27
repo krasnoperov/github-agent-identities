@@ -1,0 +1,8 @@
+{
+  "appId": "123456",
+  "installationId": "234567",
+  "appSlug": "example-code-writer",
+  "ghConfigDir": "/home/agent/.local/state/github-agents/writer/gh",
+  "ghBin": "/usr/bin/gh",
+  "signing": null
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=Refresh GitHub App credentials for %i
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+User=agent
+Group=agent
+EnvironmentFile=/etc/github-agents/runtime.env
+LoadCredentialEncrypted=github-app-pem:/etc/credstore.encrypted/github-app-%i.cred
+ExecStart=/usr/bin/node /opt/github-agent-identities/bin/refresh-token.mjs /etc/github-agents/%i.json
+Restart=on-failure
+RestartSec=30s
+TimeoutStartSec=120s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/agent/.local/state/github-agents/%i

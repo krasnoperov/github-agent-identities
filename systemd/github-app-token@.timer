@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotate GitHub App credentials for %i every 30 minutes
+
+[Timer]
+OnBootSec=5s
+OnUnitActiveSec=30min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target
